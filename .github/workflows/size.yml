@@ -1,0 +1,16 @@
+name: size
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build index.html from src
+        run: python3 scripts/build.py
+      - name: Check the byte budget (fails over 17,000 B raw)
+        run: python3 scripts/measure.py
